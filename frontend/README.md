@@ -1,4 +1,4 @@
-# Wanderpass — Travel Booking Frontend
+# travelmate — Travel Booking Frontend
 
 A React + Vite frontend built for the existing `travel-web/server` Express/MongoDB
 backend (auth, destinations, packages, bookings, payments, profile, reviews, admin).
