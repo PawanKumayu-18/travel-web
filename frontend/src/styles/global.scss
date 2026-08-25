@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ocean: #0b3d3e;
+  --sand: #f3ecdc;
+  --coral: #e8623d;
+  --amber: #d9a441;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ocean) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ocean);
+  border-radius: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible focus ring for keyboard navigation (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/*
+  Signature element: "boarding pass" card used for packages, bookings & tickets.
+  Two joined panels with a punched-circle notch on each side and a dashed
+  perforation line, mimicking a torn travel ticket stub.
+*/
+.ticket-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(11, 61, 62, 0.25);
+
+  &__notch {
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    background: var(--sand-page-bg, #f3ecdc);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  &__notch--left {
+    left: -11px;
+  }
+  &__notch--right {
+    right: 100px;
+    @media (max-width: 480px) {
+      display: none;
+    }
+  }
+
+  &__stub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    background: var(--ocean);
+    color: #fff;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 0.08em;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    border-left: 2px dashed rgba(255, 255, 255, 0.35);
+    @media (max-width: 480px) {
+      display: none;
+    }
+  }
+}
+
+/* Perforated divider used inside forms (e.g. booking summary / payment page) */
+.perforated-divider {
+  border: none;
+  border-top: 2px dashed #e4d9be;
+  margin: 1rem 0;
+}
